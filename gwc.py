@@ -61,21 +61,19 @@ def gwc(until):
         Entities.Grass,
         Entities.Grass,
     ]
-    for batch in range(n // 8):
-        for i in range(8):
-            if i != n - 1 and i != n - 2:
-                spawn_drone(till_row)
-            move(South)
-        while num_drones() > 8:
-            print("waiting")
-
+    for i in range(max_drones()):
+        spawn_drone(till_row)
+        move(South)
+    move(North)
+    till_row()
+    move(South)
     while 1:
-        for batch in range(n // 8):
-            for i in range(8):
-                spawn_drone(plant_row, plant_order[batch * 8 + i])
-                move(South)
-            while num_drones() > 8:
-                print("waiting")
+        for i in range(max_drones()):
+            spawn_drone(plant_row, plant_order[i])
+            move(South)
+        move(North)
+        plant_row(plant_order[max_drones() - 1])
+        move(South)
         if num_items(Items.Carrot) > until:
             return
         unlock(Unlocks.Grass)

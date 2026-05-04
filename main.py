@@ -9,8 +9,8 @@ from weird import weird
 
 reset = 0
 farm_weird = 0
-farm_pumpkins = 1
-farm_grass = 0
+farm_pumpkins = 0
+farm_grass = 1
 farm_treasure = 0
 farm_cactus = 0
 farm_sun = 0
@@ -27,8 +27,8 @@ if farm_pumpkins == 1:
 
 if farm_sun == 1:
     while 1:
-        sun(100000)
-        gwc(10000)
+        sun(1000000000)
+        gwc(1000000)
 
 if farm_gwc == 1:
     while 1:

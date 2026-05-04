@@ -43,42 +43,38 @@ def sun(until):
     while get_pos_y() != n - 1:
         move(South)
 
-    for batch in range(n // 8):
-        for i in range(8):
-            spawn_drone(till_row)
-            move(South)
-        while num_drones() > 8:
-            print("waiting")
+    for i in range(max_drones()):
+        spawn_drone(till_row)
+        move(South)
+    move(North)
+    till_row()
+    move(South)
 
     while 1:
         handles = []
-        for batch in range(n // 8):
-            for i in range(8):
-                handle = spawn_drone(plant_row)
-                if handle != None:
-                    handles.append(handle)
-                move(South)
-            while num_drones() > 8:
-                print("waiting")
+        for i in range(max_drones()):
+            handle = spawn_drone(plant_row)
+            if handle != None:
+                handles.append(handle)
+            move(South)
+        move(North)
+        last = plant_row()
+        move(South)
 
         results = []
         for h in handles:
             results.append(wait_for(h))
+        results.append(last)
         most_petals = max(results)
 
-        for batch in range(n // 8):
-            for i in range(8):
+        while most_petals >= 7:
+            for i in range(max_drones()):
                 spawn_drone(harvest_max_row)
                 move(South)
-            while num_drones() > 8:
-                print("waiting")
-
-        for batch in range(n // 8):
-            for i in range(8):
-                spawn_drone(harvest_row)
-                move(South)
-            while num_drones() > 8:
-                print("waiting")
+            move(North)
+            harvest_max_row()
+            move(South)
+            most_petals -= 1
 
         if num_items(Items.Power) > until:
             return

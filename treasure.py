@@ -31,7 +31,7 @@ def treasure():
                 move(opposite_of[move_dir])
                 move_dir = opposite_of[move_dir]
 
-    for i in range(31):
+    for i in range(max_drones()):
         spawn_drone(drone_task)
 
     plant(Entities.Bush)
